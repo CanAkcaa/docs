@@ -1,94 +1,57 @@
 {
-  "openapi": "3.1.0",
+  "openapi": "3.0.1",
   "info": {
-    "title": "OpenAPI Plant Store",
-    "description": "A sample API that uses a plant store as an example to demonstrate features in the OpenAPI specification",
-    "license": {
-      "name": "MIT"
+    "title": "Backoffice Orchestrator Api",
+    "description": "Backoffice Backend Orchestrator Api",
+    "contact": {
+      "name": "abra.partners",
+      "url": "https://abra.partners",
+      "email": "info@abra.partners"
     },
-    "version": "1.0.0"
+    "version": "v1"
   },
-  "servers": [
-    {
-      "url": "http://sandbox.mintlify.com"
-    }
-  ],
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ],
   "paths": {
-    "/plants": {
-      "get": {
-        "description": "Returns all plants from the system that the user has access to",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "The maximum number of results to return",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Plant response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Plant"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
+    "/api/v1/auth/login/backoffice": {
       "post": {
-        "description": "Creates a new plant in the store",
+        "tags": [
+          "Auth"
+        ],
         "requestBody": {
-          "description": "Plant to add to the store",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NewPlant"
+                "$ref": "#/components/schemas/BackofficeLoginCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackofficeLoginCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackofficeLoginCommand"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
-            "description": "plant response",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Plant"
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
                 }
-              }
-            }
-          },
-          "400": {
-            "description": "unexpected error",
-            "content": {
+              },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
                 }
               }
             }
@@ -96,14 +59,351 @@
         }
       }
     },
-    "/plants/{id}": {
-      "delete": {
-        "description": "Deletes a single plant based on the ID supplied",
+    "/api/v1/auth/resend-login-otp/backoffice": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendLoginOtpCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendLoginOtpCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendLoginOtpCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResendLoginOtpIntResponseAppResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResendLoginOtpIntResponseAppResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResendLoginOtpIntResponseAppResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh-token": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/verify-otp": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginIntResponseAppResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merchants/sandbox-merchant": {
+      "post": {
+        "tags": [
+          "Merchant"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxMerchantCreateCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxMerchantCreateCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxMerchantCreateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merchants/live-merchant": {
+      "post": {
+        "tags": [
+          "Merchant"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantCreateCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantCreateCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantCreateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merchants/sub-merchant": {
+      "post": {
+        "tags": [
+          "Merchant"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubMerchantCreateCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubMerchantCreateCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubMerchantCreateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merchants/live-merchant-from-sandbox": {
+      "post": {
+        "tags": [
+          "Merchant"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantFromSandboxCreateCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantFromSandboxCreateCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveMerchantFromSandboxCreateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantIntResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merchants/{merchantId}/reset-payment-credentials": {
+      "post": {
+        "tags": [
+          "Merchant"
+        ],
         "parameters": [
           {
-            "name": "id",
+            "name": "merchantId",
             "in": "path",
-            "description": "ID of plant to delete",
             "required": true,
             "schema": {
               "type": "integer",
@@ -112,41 +412,96 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "Plant deleted",
-            "content": {}
-          },
-          "400": {
-            "description": "unexpected error",
+          "200": {
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
+                }
+              },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
                 }
               }
             }
           }
         }
       }
-    }
-  },
-  "webhooks": {
-    "/plant/webhook": {
+    },
+    "/api/v1/merchants/{merchantId}/resend-payment-credentials": {
       "post": {
-        "description": "Information about a new plant added to the store",
+        "tags": [
+          "Merchant"
+        ],
+        "parameters": [
+          {
+            "name": "merchantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantPaymentCredentialsIntResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/refund": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
         "requestBody": {
-          "description": "Plant added to the store",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NewPlant"
+                "$ref": "#/components/schemas/BackofficeRefundPaymentCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackofficeRefundPaymentCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackofficeRefundPaymentCommand"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Return a 200 status to indicate that the data was received successfully"
+            "description": "OK"
           }
         }
       }
@@ -154,64 +509,703 @@
   },
   "components": {
     "schemas": {
-      "Plant": {
-        "required": [
-          "name"
-        ],
+      "AppError": {
         "type": "object",
         "properties": {
-          "name": {
-            "description": "The name of the plant",
-            "type": "string"
+          "Code": {
+            "type": "string",
+            "nullable": true
           },
-          "tag": {
-            "description": "Tag to specify the type",
-            "type": "string"
-          }
-        }
-      },
-      "NewPlant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Plant"
+          "Description": {
+            "type": "string",
+            "nullable": true
           },
-          {
-            "required": [
-              "id"
-            ],
-            "type": "object",
-            "properties": {
-              "id": {
-                "description": "Identification number of the plant",
-                "type": "integer",
-                "format": "int64"
-              }
-            }
+          "Stack": {
+            "type": "string",
+            "nullable": true
           }
-        ]
+        },
+        "additionalProperties": false
       },
-      "Error": {
-        "required": [
-          "error",
-          "message"
-        ],
+      "BackofficeLoginCommand": {
         "type": "object",
         "properties": {
-          "error": {
+          "MerchantCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "Password": {
+            "type": "string",
+            "nullable": true
+          },
+          "RecaptchaToken": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BackofficeRefundPaymentCommand": {
+        "type": "object",
+        "properties": {
+          "pp_TxnRefNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "pp_Amount": {
+            "type": "string",
+            "nullable": true
+          },
+          "pp_MerchantID": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LiveMerchantCreateCommand": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "CategoryCodeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Website": {
+            "type": "string",
+            "nullable": true
+          },
+          "LogoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "City": {
+            "type": "string",
+            "nullable": true
+          },
+          "Province": {
+            "type": "string",
+            "nullable": true
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "FullAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "ProductSolution": {
+            "$ref": "#/components/schemas/ProductSolutionEnum"
+          },
+          "Contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MerchantContactCreateCommand"
+            },
+            "nullable": true
+          },
+          "AppUserId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "CpsId": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsAccount": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "QrMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "BnplMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "ReturnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "ItnUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LiveMerchantFromSandboxCreateCommand": {
+        "type": "object",
+        "properties": {
+          "SourceMerchantId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "CpsId": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsAccount": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "QrMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "BnplMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "ReturnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "ItnUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginIntResponse": {
+        "type": "object",
+        "properties": {
+          "AccessToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "ExpirationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "RefreshToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "EmailConfirmed": {
+            "type": "boolean"
+          },
+          "PhoneNumberConfirmed": {
+            "type": "boolean"
+          },
+          "RequiresMfa": {
+            "type": "boolean"
+          },
+          "VerificationId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "IsTemporaryPassword": {
+            "type": "boolean"
+          },
+          "RequiresPasswordChange": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginIntResponseAppResponse": {
+        "type": "object",
+        "properties": {
+          "Success": {
+            "type": "boolean"
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true
+          },
+          "Data": {
+            "$ref": "#/components/schemas/LoginIntResponse"
+          },
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppError"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MerchantContactCreateCommand": {
+        "type": "object",
+        "properties": {
+          "FullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "Email": {
+            "type": "string",
+            "nullable": true
+          },
+          "Phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "ContactType": {
             "type": "integer",
             "format": "int32"
           },
-          "message": {
-            "type": "string"
+          "IsDefault": {
+            "type": "boolean"
           }
-        }
+        },
+        "additionalProperties": false
+      },
+      "MerchantEnvironmentEnum": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "MerchantIntResponse": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Code": {
+            "type": "string",
+            "nullable": true
+          },
+          "CategoryCodeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Website": {
+            "type": "string",
+            "nullable": true
+          },
+          "LogoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "Status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "StatusName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ApprovedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "ApprovedBy": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "MerchantTypeId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "UserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "UserId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "MainMerchantId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "MerchantEnvironment": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "MainMerchantName": {
+            "type": "string",
+            "nullable": true
+          },
+          "MainMerchantCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "City": {
+            "type": "string",
+            "nullable": true
+          },
+          "Province": {
+            "type": "string",
+            "nullable": true
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "FullAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "ProductSolution": {
+            "$ref": "#/components/schemas/ProductSolutionEnum"
+          },
+          "ProductSolutionName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MerchantPaymentCredentialsIntResponse": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "MerchantId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "MerchantCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "MainMerchantId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "MainMerchantCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "Password": {
+            "type": "string",
+            "nullable": true
+          },
+          "IntegritySalt": {
+            "type": "string",
+            "nullable": true
+          },
+          "MerchantEnvironment": {
+            "$ref": "#/components/schemas/MerchantEnvironmentEnum"
+          },
+          "ReturnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "IpnVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "ItnUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsId": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsAccount": {
+            "type": "string",
+            "nullable": true
+          },
+          "CpsMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "QrMsisdn": {
+            "type": "string",
+            "nullable": true
+          },
+          "BnplMsisdn": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProductSolutionEnum": {
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "RefreshTokenCommand": {
+        "type": "object",
+        "properties": {
+          "RefreshToken": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResendLoginOtpCommand": {
+        "type": "object",
+        "properties": {
+          "UserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "VerificationId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResendLoginOtpIntResponse": {
+        "type": "object",
+        "properties": {
+          "VerificationId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResendLoginOtpIntResponseAppResponse": {
+        "type": "object",
+        "properties": {
+          "Success": {
+            "type": "boolean"
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true
+          },
+          "Data": {
+            "$ref": "#/components/schemas/ResendLoginOtpIntResponse"
+          },
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppError"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SandboxMerchantCreateCommand": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "CategoryCodeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Website": {
+            "type": "string",
+            "nullable": true
+          },
+          "LogoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "City": {
+            "type": "string",
+            "nullable": true
+          },
+          "Province": {
+            "type": "string",
+            "nullable": true
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "FullAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "ProductSolution": {
+            "$ref": "#/components/schemas/ProductSolutionEnum"
+          },
+          "Contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MerchantContactCreateCommand"
+            },
+            "nullable": true
+          },
+          "AppUserId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SubMerchantCreateCommand": {
+        "type": "object",
+        "properties": {
+          "LogoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "City": {
+            "type": "string",
+            "nullable": true
+          },
+          "Province": {
+            "type": "string",
+            "nullable": true
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "FullAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "ProductSolution": {
+            "$ref": "#/components/schemas/ProductSolutionEnum"
+          },
+          "Contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MerchantContactCreateCommand"
+            },
+            "nullable": true
+          },
+          "MainMerchantId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Website": {
+            "type": "string",
+            "nullable": true
+          },
+          "CategoryCodeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "UserId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VerifyOtpCommand": {
+        "type": "object",
+        "properties": {
+          "UserName": {
+            "type": "string",
+            "nullable": true
+          },
+          "VerificationId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "OtpCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       }
     },
     "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer"
+      "Bearer": {
+        "type": "apiKey",
+        "description": "Enter 'Bearer' [space] and then your token in the text input below. Example: \"Bearer 12345abcdef\"",
+        "name": "Authorization",
+        "in": "header"
       }
     }
-  }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
 }
