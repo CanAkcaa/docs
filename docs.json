@@ -56,6 +56,13 @@
               "source": "/api-reference/openapi.json",
               "directory": "api-reference"
             }
+          },
+          {
+            "group": "Endpoints2",
+            "openapi": {
+              "source": "/api-reference/openapi.json",
+              "directory": "api-reference"
+            }
           }
         ]
       }
