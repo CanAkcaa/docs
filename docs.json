@@ -59,10 +59,7 @@
           },
           {
             "group": "Endpoints2",
-            "openapi": {
-              "source": "https://petstore.swagger.io/v2/swagger.json",
-              "directory": "api-reference"
-            }
+            "openapi": "https://petstore.swagger.io/v2/swagger.json"
           }
         ]
       }
